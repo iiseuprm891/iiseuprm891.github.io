@@ -39,11 +39,11 @@
     <button class="chip" data-f="chapter" aria-pressed="false"><span lang="en">Chapter</span><span lang="es">Capítulo</span></button>
   </div>
   <h2><span lang="en">Upcoming</span><span lang="es">Próximos</span></h2>
-  <div class="ev-list" id="upcoming"></div>
+  <div class="ev-list ev-grid2" id="upcoming"></div>
   <h2 style="margin-top:40px"><span lang="en">Past events</span><span lang="es">Eventos pasados</span></h2>
-  <div class="ev-list" id="past"></div>
+  <div class="ev-list ev-grid2" id="past"></div>
 </div></section>
-<section class="band chalk"><div class="wrap split">
+<section class="band chalk"><div class="wrap one-col">
   <div>
     <h2><span lang="en">IISE hoodies</span><span lang="es">Hoodies de IISE</span></h2>
     <p class="lead"><span lang="en">The hoodie pre-sale is closed. Thank you to everyone who reserved one! Follow us on Instagram to hear about future merch.</span><span lang="es">La pre-venta de hoodies ya cerró. ¡Gracias a todos los que separaron el suyo! Síguenos en Instagram para enterarte de la próxima mercancía.</span></p>
@@ -65,7 +65,7 @@
     const u = list.filter((e) => endOf(e) >= t).sort((a, b) => a.date.localeCompare(b.date));
     const p = list.filter((e) => endOf(e) < t).sort((a, b) => b.date.localeCompare(a.date));
     up.innerHTML = u.length ? u.map(eventCard).join("") : none("No upcoming events in this category yet.", "Todavía no hay eventos próximos en esta categoría.");
-    past.innerHTML = p.length ? p.map((e) => eventCard(e).replace('class="ev"', 'class="ev past"')).join("") : none("No past events in this category.", "No hay eventos pasados en esta categoría.");
+    past.innerHTML = p.length ? p.map(eventCard).join("") : none("No past events in this category.", "No hay eventos pasados en esta categoría.");
   };
   document.getElementById("chips").addEventListener("click", (ev) => {
     const b = ev.target.closest(".chip"); if (!b) return;

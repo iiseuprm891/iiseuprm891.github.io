@@ -106,7 +106,7 @@
     const c = cats[e.category] || [e.category, e.category];
     const more = [range, e.location ? esc(e.location) : ""].filter(Boolean).join(" · ");
     const pic = e.photo && !/^\s*javascript:/i.test(e.photo) ? `<img class="ev-pic" src="${esc(e.photo)}" alt="" loading="lazy">` : "";
-    return `<article class="ev${pic ? " has-pic" : ""}">
+    return `<article class="ev${pic ? " has-pic" : ""}${endOf(e) < today() ? " past" : ""}">
       <div class="ev-date"><b>${dt.getDate()}</b>${bi(mon("en-US"), mon("es-PR"))}</div>
       <div>${c[0] ? `<span class="tag">${bi(c[0], c[1])}</span>` : ""}
         <h3>${bi(e.title_en, e.title_es)}</h3>
@@ -128,7 +128,7 @@
       "DTSTART;VALUE=DATE:" + start, "DTEND;VALUE=DATE:" + end,
       "SUMMARY:" + (e.title_en || "") + " | IISE UPRM", "LOCATION:" + (e.location || "").replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-    return `<p class="cal">${bi("Add to calendar:", "Añadir al calendario:")} <a href="${esc(g)}">Google</a> · <a href="${href}" download="iise-${start}.ics">Apple / Outlook</a></p>`;
+    return `<p class="cal"><a href="${esc(g)}">+ Google Calendar</a><a href="${href}" download="iise-${start}.ics">+ Apple / Outlook</a></p>`;
   };
   window.today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
   window.endOf = (e) => d(e.end_date || e.date);

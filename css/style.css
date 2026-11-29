@@ -283,3 +283,47 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .team-photo-center{max-width:900px;margin:0 auto}
 .team-photo-center img{object-position:50% 75%}
 @media(max-width:520px){.award{grid-template-columns:minmax(0,1fr);justify-items:start}}
+
+/* ===== QA polish (nov 28) ===== */
+/* Inner page headers: shorter */
+.page-hero{padding-block:clamp(32px,4vw,56px)}
+.page-hero h1{margin-bottom:.15em}
+/* Events: consistent cards, small square photo, no fading */
+.ev{grid-template-columns:72px minmax(0,1fr);align-items:start;padding:16px}
+.ev.has-pic{grid-template-columns:72px minmax(0,1fr) 112px}
+.ev-date{padding:8px 2px}
+.ev-date b{font-size:34px}
+.ev-pic{width:112px;height:112px;aspect-ratio:auto;object-fit:cover;border-radius:12px}
+.ev.past{opacity:1}
+.ev.past .ev-date{background:var(--slate)}
+.ev h3{font-size:19px}
+.ev p{font-size:15px}
+@media(max-width:600px){.ev.has-pic{grid-template-columns:64px minmax(0,1fr) 72px}.ev{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.ev-pic{grid-column:auto;width:72px;height:72px}}
+.ev-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.ev-grid2,.ev-grid3{grid-template-columns:minmax(0,1fr)}}
+.cal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}
+.cal a{font-size:13px;font-weight:600;text-decoration:none;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--link);white-space:nowrap}
+.cal a:hover{background:var(--mist)}
+/* One-column bands */
+.one-col>div{max-width:720px}
+.one-col .btns{margin-top:8px}
+/* Home sponsors */
+.split .partners-line{margin-bottom:10px;font-weight:600}
+/* Community photo: lighter frame */
+.team-photo{box-shadow:none;background:transparent}
+.team-photo img{border-radius:20px}
+.team-photo .cap{padding:8px 2px;color:var(--muted)}
+/* Award strip text uses full width */
+.award p{max-width:none}
+/* About */
+.quote{font-size:18px;font-weight:500}
+.award-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.award-card .medal-icon{width:110px;margin:0}
+@media(max-width:520px){.award-card{grid-template-columns:minmax(0,1fr)}}
+/* Executive Board: 4 per row, advisors centered */
+.people{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#advisors{grid-template-columns:repeat(2,minmax(0,240px));justify-content:start}
+@media(max-width:600px){#advisors{grid-template-columns:repeat(2,minmax(0,1fr))}}
