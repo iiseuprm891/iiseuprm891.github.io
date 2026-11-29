@@ -219,14 +219,11 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 @media(max-width:600px){.wide-photo img{aspect-ratio:4/3}}
 
 /* Home hero with directiva photo behind */
-/* Home hero: directiva photo on the right, whole group visible; navy panel on the left for the text */
-.hero-photo{position:relative;overflow:hidden;background:var(--navy)}
-.hero-photo::before{content:"";position:absolute;top:0;bottom:0;right:0;width:64%;background:url("../img/directiva-2026.jpg") 40% 35% / cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 90px);mask-image:linear-gradient(90deg,transparent 0,#000 90px)}
-.hero-photo .wrap{position:relative;z-index:1}
-.hero-photo .hero{grid-template-columns:minmax(0,400px) minmax(0,1fr);min-height:0}
-.hero-photo .hero>div{text-shadow:0 2px 14px rgba(10,20,45,.5)}
-.hero-photo .medal{display:none}
-@media(max-width:1100px){.hero-photo::before{display:none}.hero-photo{background:linear-gradient(180deg,rgba(33,51,96,0) 0px,rgba(33,51,96,0) calc(66.6vw - 140px),var(--navy) 66.6vw),url("../img/directiva-2026.jpg") center top / 100% auto no-repeat,var(--navy)}.hero-photo .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:calc(66.6vw - 70px)}}
+.hero-photo{background:linear-gradient(90deg,rgba(33,51,96,.96) 0%,rgba(33,51,96,.8) 38%,rgba(33,51,96,.12) 100%),url("../img/directiva-2026.jpg") center 35%/cover no-repeat,var(--navy)}
+.hero-photo .hero{min-height:min(78svh,640px)}
+.hero-photo h1,.hero-photo p{text-shadow:0 2px 12px rgba(10,20,45,.45)}
+.hero-photo .medal{max-width:230px;justify-self:end;align-self:end;margin-bottom:-12px;filter:drop-shadow(0 10px 24px rgba(10,20,45,.5))}
+@media(max-width:760px){.hero-photo{background:linear-gradient(180deg,rgba(33,51,96,.1) 0%,rgba(33,51,96,.35) 120px,rgba(33,51,96,.97) 300px,rgba(33,51,96,.97) 100%),url("../img/directiva-2026.jpg") center top/auto 300px no-repeat,var(--navy)}.hero-photo .medal{display:none}.hero-photo .hero{padding-top:200px;min-height:0}}
 .team-photo img{object-position:center 70%}
 
 .logo-img{height:46px;width:auto;border-radius:8px;background:#fff;padding:3px}
@@ -269,4 +266,3 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .logo-slot img{max-width:75%;max-height:60%;object-fit:contain}
 .partners-line{font-size:16px;color:var(--muted)}
 .partners-line b{color:var(--ink)}
-.hero-photo h1{font-size:clamp(52px,6vw,84px)}
