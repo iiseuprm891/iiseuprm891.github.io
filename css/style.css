@@ -318,9 +318,9 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .award p{max-width:none}
 /* About */
 .quote{font-size:18px;font-weight:500}
-.award-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.award-card:has(> div){display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
 .award-card .medal-icon{width:110px;margin:0}
-@media(max-width:520px){.award-card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.award-card:has(> div){grid-template-columns:minmax(0,1fr)}}
 /* Executive Board: 4 per row, advisors centered */
 .people{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:860px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}

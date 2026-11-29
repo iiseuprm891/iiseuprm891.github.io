@@ -82,7 +82,7 @@
     const [h, ...body] = rows.filter((r) => r.some((x) => x.trim()));
     return body.map((r) => Object.fromEntries(h.map((k, i) => [k.trim(), (r[i] || "").trim()])));
   };
-  const getText = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.text(); };
+  const getText = async (u) => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.text(); };
   window.loadData = async (name) => {
     const sheet = S.sheets && safeUrl(S.sheets[name]);
     if (sheet) { try { return parseCSV(await getText(sheet)); } catch (e) {} }
