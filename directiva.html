@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Board | IISE UPRM</title>
+<meta name="description" content="Meet the 2026–2027 Executive Board of IISE UPRM Chapter 891 and our faculty advisors.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IISE UPRM Chapter 891">
+<meta property="og:title" content="Executive Board | IISE UPRM">
+<meta property="og:description" content="Meet the 2026–2027 Executive Board of IISE UPRM Chapter 891 and our faculty advisors.">
+<meta property="og:image" content="https://iiseuprm891.github.io/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#213360">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="directiva">
+<header id="site-head"></header>
+<main>
+<section class="band page-hero"><div class="wrap">
+<h1><span lang="en">Meet the Executive Board</span><span lang="es">Conoce la directiva</span></h1>
+<p><span lang="en">The 12 students who lead the chapter this year, and the advisors who guide us.</span><span lang="es">Los 12 estudiantes que dirigen el capítulo este año y las consejeras que nos guían.</span></p>
+</div></section>
+
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <figure class="team-photo"><img src="img/directiva-2026.jpg" alt="IISE UPRM Executive Board 2026–2027" width="1280" height="853"></figure>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2><span lang="en">Executive Board 2026–2027</span><span lang="es">Directiva 2026–2027</span></h2>
+  <div class="people" id="officers"></div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <h2><span lang="en">Advisors</span><span lang="es">Consejeras</span></h2>
+  <div class="people" id="advisors"></div>
+</div></section>
+<section class="band navy"><div class="wrap split">
+  <div>
+    <h2><span lang="en">Fast pass to the Executive Board</span><span lang="es">Fast pass para la directiva</span></h2>
+    <p><span lang="en">Want to lead? Join one of our work teams and get to know how the chapter runs from the inside.</span><span lang="es">¿Quieres liderar? Únete a uno de nuestros equipos de trabajo y conoce cómo funciona el capítulo por dentro.</span></p>
+    <ul class="checks">
+      <li><span lang="en">Team buildings</span><span lang="es">Team buildings</span></li>
+      <li><span lang="en">Learn new tools</span><span lang="es">Conocer herramientas</span></li>
+      <li><span lang="en">Networking and exposure</span><span lang="es">Networking y exposición</span></li>
+      <li><span lang="en">Leadership opportunities</span><span lang="es">Oportunidades de liderazgo</span></li>
+    </ul>
+  </div>
+  <div style="display:grid;gap:12px">
+    <div class="card tint-mist"><h3 style="margin:0"><span lang="en">Marketing & Sales</span><span lang="es">Marketing y Ventas</span></h3></div>
+    <div class="card tint-sage"><h3 style="margin:0"><span lang="en">Professional & Academic</span><span lang="es">Profesional y Académico</span></h3></div>
+    <div class="card tint-pist"><h3 style="margin:0"><span lang="en">Social & Community</span><span lang="es">Social y Comunitario</span></h3></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-foot"></footer>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const card = (p) => {
+    const ini = p.name.replace(/^Prof\.\s*/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+    const img = p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : `<small>${bi("Photo coming soon", "Foto próximamente")}</small>`;
+    return `<article class="person"><div class="photo">${esc(ini)}${img}</div><div><h3>${esc(p.name)}</h3><p>${bi(p.role_en, p.role_es)}</p></div></article>`;
+  };
+  loadData("directiva").then((list) => {
+    list.sort((a, b) => (+a.order || 99) - (+b.order || 99));
+    document.getElementById("officers").innerHTML = list.filter((p) => p.group !== "advisor").map(card).join("");
+    document.getElementById("advisors").innerHTML = list.filter((p) => p.group === "advisor").map(card).join("");
+  }).catch(() => { document.getElementById("officers").innerHTML = `<p class="empty">${bi("Could not load the directiva.", "No se pudo cargar la directiva.")}</p>`; });
+}
+</script>
+</body>
+</html>

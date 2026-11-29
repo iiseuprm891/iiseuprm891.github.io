@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | IISE UPRM</title>
+<link rel="icon" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.lost{min-height:70svh;display:grid;place-items:center;text-align:center}
+.lost b{display:block;font:400 clamp(120px,22vw,220px)/.9 "League Gothic",sans-serif;color:var(--peri)}
+.lost p{margin:0 auto 24px;color:var(--chalk)}
+.lost .btns{justify-content:center}
+</style>
+</head>
+<body data-page="">
+<!-- Página que GitHub Pages muestra cuando un link no existe -->
+<main class="band navy lost">
+  <div>
+    <img src="/img/logo.jpg" alt="IISE | RUM" style="height:64px;border-radius:10px;background:#fff;padding:4px;margin:0 auto 24px">
+    <b>404</b>
+    <h1 style="font-size:clamp(36px,5vw,56px)"><span lang="en">This page doesn't exist</span><span lang="es">Esta página no existe</span></h1>
+    <p><span lang="en">The link may be mistyped or the page was moved.</span><span lang="es">El link puede estar mal escrito o la página se movió.</span></p>
+    <div class="btns">
+      <a class="btn btn-gold" href="/index.html"><span lang="en">Go to home</span><span lang="es">Ir al inicio</span></a>
+      <a class="btn btn-line" href="/events.html"><span lang="en">See events</span><span lang="es">Ver eventos</span></a>
+    </div>
+  </div>
+</main>
+<script>
+{ let l = "en"; try { l = localStorage.getItem("iise-lang") || "en"; } catch (e) {} document.documentElement.dataset.lang = l; document.documentElement.lang = l; }
+</script>
+</body>
+</html>

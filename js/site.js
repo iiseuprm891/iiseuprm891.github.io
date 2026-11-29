@@ -1,0 +1,151 @@
+/* Shared code for every page: header, footer, language, data. No need to edit. */
+{
+  const S = window.SITE || {};
+  const root = document.documentElement;
+  const page = document.body.dataset.page || "";
+
+  /* ---------- Language (default English, remembered per visitor) ---------- */
+  let lang = "en";
+  try { lang = localStorage.getItem("iise-lang") || "en"; } catch (e) {}
+  const setLang = (l) => {
+    lang = l;
+    root.dataset.lang = l;
+    root.lang = l;
+    try { localStorage.setItem("iise-lang", l); } catch (e) {}
+    const b = document.getElementById("lang-btn");
+    if (b) b.textContent = l === "en" ? "ES" : "EN";
+  };
+
+  /* ---------- Helpers ---------- */
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const bi = (en, es, tag = "span") => `<${tag} lang="en">${esc(en)}</${tag}><${tag} lang="es">${esc(es || en)}</${tag}>`;
+  const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+
+  /* ---------- Header ---------- */
+  const links = [
+    ["index.html", "home", "Home", "Inicio"],
+    ["about.html", "about", "About", "Nosotros"],
+    ["directiva.html", "directiva", "Executive Board", "Directiva"],
+    ["events.html", "events", "Events", "Eventos"],
+    ["membership.html", "membership", "Membership", "Membresía"],
+    ["sponsors.html", "sponsors", "Sponsors", "Auspiciadores"],
+    ["faq.html", "faq", "FAQ", "FAQ"],
+    ["contact.html", "contact", "Contact", "Contacto"]
+  ];
+  const head = document.getElementById("site-head");
+  if (head) {
+    head.className = "site-head";
+    head.innerHTML = `<div class="head-in">
+      <a class="logo" href="index.html"><img class="logo-img" src="img/logo.jpg" alt="IISE | RUM" width="400" height="289"><span>IISE UPRM<small>Chapter 891</small></span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav">${links.map(([h, k, en, es]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${bi(en, es)}</a>`).join("")}</nav>
+      <button class="lang" id="lang-btn" aria-label="Cambiar idioma / Change language">ES</button>
+    </div>`;
+    document.getElementById("lang-btn").addEventListener("click", () => setLang(lang === "en" ? "es" : "en"));
+    const mb = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+    mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  }
+
+  /* ---------- Footer ---------- */
+  const soon = bi("Coming soon", "Próximamente");
+  const emailHtml = S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : `<span class="soon">${soon}</span>`;
+  const socials = [["instagram", "Instagram"], ["facebook", "Facebook"], ["linkedin", "LinkedIn"]].filter(([k]) => safeUrl(S[k]));
+  const igHtml = socials.length ? socials.map(([k, n]) => `<a href="${esc(S[k])}">${n}</a>`).join(" · ") : `Instagram: <span class="soon">${soon}</span>`;
+  const foot = document.getElementById("site-foot");
+  if (foot) {
+    foot.className = "site-foot band";
+    foot.innerHTML = `<div class="wrap"><div class="foot-grid">
+      <div><h3>IISE UPRM Chapter 891</h3><p>${bi("Institute of Industrial and Systems Engineers student chapter at the University of Puerto Rico, Mayagüez.", "Capítulo estudiantil del Institute of Industrial and Systems Engineers en la Universidad de Puerto Rico, Mayagüez.")}</p></div>
+      <div><h3>${bi("Contact", "Contacto")}</h3><p>${emailHtml}<br>${igHtml}</p></div>
+      <div><h3>${bi("Find us", "Encuéntranos")}</h3><p>${bi("Department of Industrial Engineering", "Departamento de Ingeniería Industrial")}<br>${bi("University of Puerto Rico, Mayagüez", "Universidad de Puerto Rico, Mayagüez")}<br>Mayagüez, PR</p></div>
+    </div><div class="foot-base">© ${new Date().getFullYear()} IISE UPRM Chapter 891</div></div>`;
+  }
+
+  /* ---------- Fill links from config ---------- */
+  document.querySelectorAll("[data-link]").forEach((a) => {
+    const u = safeUrl(S[a.dataset.link]);
+    if (u) a.href = u; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = "Coming soon"; a.style.opacity = ".6"; }
+  });
+
+  /* ---------- CSV loading: Google Sheet first, local /data file as backup ---------- */
+  const parseCSV = (text) => {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const [h, ...body] = rows.filter((r) => r.some((x) => x.trim()));
+    return body.map((r) => Object.fromEntries(h.map((k, i) => [k.trim(), (r[i] || "").trim()])));
+  };
+  const getText = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.text(); };
+  window.loadData = async (name) => {
+    const sheet = S.sheets && safeUrl(S.sheets[name]);
+    if (sheet) { try { return parseCSV(await getText(sheet)); } catch (e) {} }
+    return parseCSV(await getText(`data/${name}.csv`));
+  };
+
+  /* ---------- Shared event rendering ---------- */
+  const cats = {
+    professional: ["Professional & Academic", "Profesional y Académico"],
+    community: ["Community", "Comunitario"],
+    social: ["Social", "Social"],
+    fundraiser: ["Fundraiser", "Recaudación"],
+    chapter: ["Chapter", "Capítulo"]
+  };
+  const d = (s) => new Date(s + "T12:00:00");
+  window.eventCard = (e) => {
+    const dt = d(e.date);
+    const mon = (l) => dt.toLocaleDateString(l, { month: "short" }).replace(".", "");
+    const end = e.end_date ? d(e.end_date) : null;
+    const range = end ? bi(`Until ${end.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`, `Hasta el ${end.toLocaleDateString("es-PR", { day: "numeric", month: "long" })}`) : "";
+    const c = cats[e.category] || [e.category, e.category];
+    const more = [range, e.location ? esc(e.location) : ""].filter(Boolean).join(" · ");
+    const pic = e.photo && !/^\s*javascript:/i.test(e.photo) ? `<img class="ev-pic" src="${esc(e.photo)}" alt="" loading="lazy">` : "";
+    return `<article class="ev${pic ? " has-pic" : ""}">
+      <div class="ev-date"><b>${dt.getDate()}</b>${bi(mon("en-US"), mon("es-PR"))}</div>
+      <div>${c[0] ? `<span class="tag">${bi(c[0], c[1])}</span>` : ""}
+        <h3>${bi(e.title_en, e.title_es)}</h3>
+        ${e.description_en ? `<p>${bi(e.description_en, e.description_es, "span")}</p>` : ""}
+        ${more ? `<p>${more}</p>` : ""}
+        ${safeUrl(e.link) ? `<p><a href="${esc(e.link)}">${bi("More info", "Más información")}</a></p>` : ""}
+        ${endOf(e) >= today() ? calLinks(e) : ""}</div>${pic}
+    </article>`;
+  };
+  /* Add to calendar: Google Calendar link + .ics file (Apple / Outlook) */
+  const ymd = (s) => s.replace(/-/g, "");
+  const nextDay = (s) => { const t = d(s); t.setDate(t.getDate() + 1); return t.toISOString().slice(0, 10).replace(/-/g, ""); };
+  const calLinks = (e) => {
+    const start = ymd(e.date), end = nextDay(e.end_date || e.date);
+    const g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.title_en + " | IISE UPRM") +
+      "&dates=" + start + "/" + end + "&location=" + encodeURIComponent(e.location || "") + "&details=" + encodeURIComponent(e.description_en || "");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IISE UPRM//Events//EN", "BEGIN:VEVENT",
+      "UID:" + start + "-" + (e.title_en || "").replace(/\W+/g, "") + "@iiseuprm", "DTSTAMP:" + start + "T000000Z",
+      "DTSTART;VALUE=DATE:" + start, "DTEND;VALUE=DATE:" + end,
+      "SUMMARY:" + (e.title_en || "") + " | IISE UPRM", "LOCATION:" + (e.location || "").replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+    return `<p class="cal">${bi("Add to calendar:", "Añadir al calendario:")} <a href="${esc(g)}">Google</a> · <a href="${href}" download="iise-${start}.ics">Apple / Outlook</a></p>`;
+  };
+  window.today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+  window.endOf = (e) => d(e.end_date || e.date);
+  window.bi = bi;
+  window.esc = esc;
+
+  /* Analytics (GoatCounter): only runs if SITE.goatcounter has a code */
+  if (/^[a-z0-9-]+$/i.test(S.goatcounter || "")) {
+    const g = document.createElement("script");
+    g.async = true; g.src = "https://gc.zgo.at/count.js";
+    g.dataset.goatcounter = `https://${S.goatcounter}.goatcounter.com/count`;
+    document.head.appendChild(g);
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest("a[data-link], a.btn"); if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      window.goatcounter.count({ path: "click-" + (a.dataset.link || a.getAttribute("href") || "button"), title: a.textContent.trim(), event: true });
+    });
+  }
+
+  setLang(lang);
+}

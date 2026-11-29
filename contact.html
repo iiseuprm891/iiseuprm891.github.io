@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | IISE UPRM</title>
+<meta name="description" content="Contact IISE UPRM Chapter 891: email, Instagram, Facebook and LinkedIn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IISE UPRM Chapter 891">
+<meta property="og:title" content="Contact | IISE UPRM">
+<meta property="og:description" content="Contact IISE UPRM Chapter 891: email, Instagram, Facebook and LinkedIn.">
+<meta property="og:image" content="https://iiseuprm891.github.io/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#213360">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<header id="site-head"></header>
+<main>
+<section class="band page-hero"><div class="wrap">
+<h1><span lang="en">Contact</span><span lang="es">Contacto</span></h1>
+<p><span lang="en">Questions, collaborations or joining the chapter: we would love to hear from you.</span><span lang="es">Preguntas, colaboraciones o unirte al capítulo: nos encantaría saber de ti.</span></p>
+</div></section>
+
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div>
+    <h2><span lang="en">Get in touch</span><span lang="es">Comunícate</span></h2>
+    <div class="contact-list">
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>Email</b><span id="c-email"></span></div></div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><div><b>Instagram</b><span id="c-ig"></span></div></div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8z"/></svg><div><b>Facebook</b><span id="c-fb"></span></div></div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><div><b>LinkedIn</b><span id="c-li"></span></div></div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b><span lang="en">Location</span><span lang="es">Ubicación</span></b><span><span lang="en">Department of Industrial Engineering, University of Puerto Rico, Mayagüez</span><span lang="es">Departamento de Ingeniería Industrial, Universidad de Puerto Rico, Mayagüez</span></span></div></div>
+    </div>
+    <div class="btns" style="margin-top:24px"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Universidad+de+Puerto+Rico+Mayag%C3%BCez"><span lang="en">Open in Google Maps</span><span lang="es">Abrir en Google Maps</span></a></div>
+  </div>
+  <div class="card tint-mist">
+    <h3><span lang="en">Want to join?</span><span lang="es">¿Quieres unirte?</span></h3>
+    <p><span lang="en">Membership is $44 a year and includes your CIAPR student affiliation.</span><span lang="es">La membresía cuesta $44 al año e incluye tu afiliación estudiantil al CIAPR.</span></p>
+    <a class="btn btn-gold" href="membership.html" style="background:#213360;color:#fff!important"><span lang="en">See membership</span><span lang="es">Ver membresía</span></a>
+  </div>
+</div></section>
+</main>
+<footer id="site-foot"></footer>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const soon = bi("Coming soon", "Próximamente");
+  const S = window.SITE || {};
+  document.getElementById("c-email").innerHTML = S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : `<i class="soon">${soon}</i>`;
+  const link = (k, id) => { const u = S[k] || ""; document.getElementById(id).innerHTML = /^https?:\/\//.test(u) ? `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<i class="soon">${soon}</i>`; };
+  link("facebook", "c-fb"); link("linkedin", "c-li");
+  document.getElementById("c-ig").innerHTML = /^https?:\/\//.test(S.instagram || "") ? `<a href="${esc(S.instagram)}">${esc(S.instagram.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : `<i class="soon">${soon}</i>`;
+}
+</script>
+</body>
+</html>
