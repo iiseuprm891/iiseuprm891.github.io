@@ -327,3 +327,8 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 @media(max-width:600px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 #advisors{grid-template-columns:repeat(2,minmax(0,240px));justify-content:start}
 @media(max-width:600px){#advisors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CIAPR band with seal on the far right */
+.ciapr-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.ciapr-seal{width:clamp(130px,14vw,180px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3))}
+@media(max-width:860px){.ciapr-row{grid-template-columns:minmax(0,1fr) auto}.ciapr-row>div{grid-column:1/-1}.ciapr-seal{width:120px}}
