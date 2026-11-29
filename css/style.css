@@ -219,11 +219,11 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 @media(max-width:600px){.wide-photo img{aspect-ratio:4/3}}
 
 /* Home hero with directiva photo behind */
-.hero-photo{background:linear-gradient(90deg,rgba(33,51,96,.96) 0%,rgba(33,51,96,.8) 38%,rgba(33,51,96,.12) 100%),url("../img/directiva-2026.jpg") center 35%/cover no-repeat,var(--navy)}
-.hero-photo .hero{min-height:min(78svh,640px)}
-.hero-photo h1,.hero-photo p{text-shadow:0 2px 12px rgba(10,20,45,.45)}
-.hero-photo .medal{max-width:230px;justify-self:end;align-self:end;margin-bottom:-12px;filter:drop-shadow(0 10px 24px rgba(10,20,45,.5))}
-@media(max-width:760px){.hero-photo{background:linear-gradient(180deg,rgba(33,51,96,.1) 0%,rgba(33,51,96,.35) 120px,rgba(33,51,96,.97) 300px,rgba(33,51,96,.97) 100%),url("../img/directiva-2026.jpg") center top/auto 300px no-repeat,var(--navy)}.hero-photo .medal{display:none}.hero-photo .hero{padding-top:200px;min-height:0}}
+.hero-photo .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.hero-pic{margin:0;position:relative}
+.hero-pic img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:22px;box-shadow:0 0 0 6px rgba(211,221,242,.18)}
+.hero-pic .medal{position:absolute;left:-46px;bottom:-40px;width:150px;max-width:none;filter:drop-shadow(0 8px 18px rgba(10,20,45,.5))}
+@media(max-width:760px){.hero-photo .hero{grid-template-columns:minmax(0,1fr)}.hero-pic{order:-1;margin-bottom:28px}.hero-pic .medal{left:auto;right:8px;bottom:-34px;width:100px}}
 .team-photo img{object-position:center 70%}
 
 .logo-img{height:46px;width:auto;border-radius:8px;background:#fff;padding:3px}
@@ -266,3 +266,4 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .logo-slot img{max-width:75%;max-height:60%;object-fit:contain}
 .partners-line{font-size:16px;color:var(--muted)}
 .partners-line b{color:var(--ink)}
+.hero-photo h1{font-size:clamp(52px,6vw,84px)}
