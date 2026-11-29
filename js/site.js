@@ -147,5 +147,28 @@
     });
   }
 
+  /* Gold Award medal (15 medallions around a gold medal). Draws into every <svg class="medal-icon"> */
+  document.querySelectorAll("svg.medal-icon").forEach((svg, k) => {
+    const N = 15, cx = 200, cy = 200, R = 168, g1 = "mg1-" + k, g2 = "mg2-" + k;
+    let ring = "";
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+      const x = (cx + R * Math.cos(a)).toFixed(1), y = (cy + R * Math.sin(a)).toFixed(1);
+      ring += `<circle cx="${x}" cy="${y}" r="17" fill="url(#${g2})"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff6d6" stroke-opacity=".7" stroke-width="2"/>`;
+    }
+    svg.innerHTML = `<defs>
+      <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d877"/><stop offset="1" stop-color="#b8861a"/></linearGradient>
+      <linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cf63"/><stop offset="1" stop-color="#c3921f"/></linearGradient></defs>
+      <path d="M150 250 L118 372 L152 352 L170 384 L196 270 Z" fill="#83a0db"/>
+      <path d="M250 250 L282 372 L248 352 L230 384 L204 270 Z" fill="#5f6f94"/>
+      ${ring}
+      <circle cx="${cx}" cy="${cy}" r="112" fill="#0d1838" opacity=".25" transform="translate(5 7)"/>
+      <circle cx="${cx}" cy="${cy}" r="112" fill="url(#${g1})"/>
+      <circle cx="${cx}" cy="${cy}" r="94" fill="none" stroke="#fff6d6" stroke-width="3" stroke-opacity=".75"/>
+      <circle cx="${cx}" cy="${cy}" r="86" fill="none" stroke="#9c7212" stroke-width="2" stroke-dasharray="3 6"/>
+      <text x="${cx}" y="218" text-anchor="middle" font-family="League Gothic, Oswald, Arial Narrow, sans-serif" font-size="120" fill="#213360">15</text>
+      <text x="${cx}" y="250" text-anchor="middle" font-family="League Gothic, Oswald, Arial Narrow, sans-serif" font-size="30" letter-spacing="3" fill="#213360">GOLD</text>`;
+  });
+
   setLang(lang);
 }

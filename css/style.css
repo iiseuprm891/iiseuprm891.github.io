@@ -266,3 +266,20 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .logo-slot img{max-width:75%;max-height:60%;object-fit:contain}
 .partners-line{font-size:16px;color:var(--muted)}
 .partners-line b{color:var(--ink)}
+
+/* Home hero v3: text on top, full group photo below */
+.hero-text{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.hero-text h1{margin:0;font-size:clamp(52px,6.4vw,88px)}
+.hero-text p{font-size:18px;color:var(--chalk)}
+.hero-photo-full{margin:0}
+.hero-photo-full img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 85%;border-radius:22px}
+@media(max-width:760px){.hero-text{grid-template-columns:minmax(0,1fr)}.hero-photo-full img{aspect-ratio:3/2;object-position:50% 60%}}
+/* Medal icon in award strip and About */
+.award{grid-template-columns:auto minmax(0,1fr)}
+.award .medal-icon{width:clamp(110px,12vw,150px);height:auto;aspect-ratio:1;display:block}
+@media(max-width:520px){.award .medal-icon{width:120px}}
+.team-photo .cap{display:block;padding:8px 14px;font-size:14px;color:#213360;font-weight:500}
+.award-card .medal-icon{width:120px;height:auto;aspect-ratio:1;display:block;margin-bottom:8px}
+.team-photo-center{max-width:900px;margin:0 auto}
+.team-photo-center img{object-position:50% 75%}
+@media(max-width:520px){.award{grid-template-columns:minmax(0,1fr);justify-items:start}}
