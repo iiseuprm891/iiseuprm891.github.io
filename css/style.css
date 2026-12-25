@@ -388,3 +388,6 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .fastpass-stat{text-align:center;padding:36px 28px;align-self:center}
 .fastpass-stat b{display:block;font-family:"League Gothic",sans-serif;font-weight:400;font-size:clamp(4.5rem,9vw,7rem);line-height:1;color:#213360}
 .fastpass-stat p{font-size:1.05rem;max-width:30ch;margin:8px auto 20px}
+.pillar-pic{display:block;max-width:none;width:calc(100% + 48px);margin:-24px -24px 18px;height:180px;object-fit:cover;border-radius:18px 18px 0 0}
+.pillar{overflow:hidden}
+.conf-pic{margin:0 0 20px}.conf-pic img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
