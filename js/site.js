@@ -57,7 +57,7 @@
     foot.innerHTML = `<div class="wrap"><div class="foot-grid">
       <div><h3>IISE UPRM Chapter 891</h3><p>${bi("Institute of Industrial and Systems Engineers student chapter at the University of Puerto Rico, Mayagüez.", "Capítulo estudiantil del Institute of Industrial and Systems Engineers en la Universidad de Puerto Rico, Mayagüez.")}</p></div>
       <div><h3>${bi("Contact", "Contacto")}</h3><p>${emailHtml}<br>${igHtml}</p></div>
-      <div><h3>${bi("Find us", "Encuéntranos")}</h3><p>${bi("Department of Industrial Engineering", "Departamento de Ingeniería Industrial")}<br>${bi("University of Puerto Rico, Mayagüez", "Universidad de Puerto Rico, Mayagüez")}<br>Mayagüez, PR</p></div>
+      <div><h3>${bi("Find us", "Encuéntranos")}</h3><p><a href="new-students.html">${bi("New students: start here", "Estudiantes nuevos: empieza aquí")}</a></p><p>${bi("Department of Industrial Engineering", "Departamento de Ingeniería Industrial")}<br>${bi("University of Puerto Rico, Mayagüez", "Universidad de Puerto Rico, Mayagüez")}<br>Mayagüez, PR</p></div>
     </div><div class="foot-base">© ${new Date().getFullYear()} IISE UPRM Chapter 891</div></div>`;
   }
 

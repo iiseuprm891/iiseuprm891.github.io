@@ -332,3 +332,17 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .ciapr-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
 .ciapr-seal{width:clamp(130px,14vw,180px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3))}
 @media(max-width:860px){.ciapr-row{grid-template-columns:minmax(0,1fr) auto}.ciapr-row>div{grid-column:1/-1}.ciapr-seal{width:120px}}
+
+/* New students */
+.ie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ie-tile{border-radius:16px;padding:18px;display:grid;gap:4px;background:var(--mist);color:#1a2747}
+.ie-tile:nth-child(2){background:var(--sage)}
+.ie-tile:nth-child(3){background:var(--pistachio)}
+.ie-tile:nth-child(4){background:var(--chalk)}
+.ie-tile svg{width:40px;height:40px;margin-bottom:6px}
+.ie-tile b{font-size:18px}
+.ie-tile span{font-size:14px;line-height:1.4}
+.newbie{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:24px clamp(20px,3vw,36px)}
+.newbie h2{margin:0 0 .2em}
+.newbie p{margin:0}
+#first-events{margin-top:12px}
