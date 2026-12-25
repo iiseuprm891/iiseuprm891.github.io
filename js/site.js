@@ -141,8 +141,8 @@
     const posts = (S.instagramPosts || []).map((u) => (u.match(/^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+/) || [])[0]).filter(Boolean).slice(0, 6);
     if (!posts.length) igBox.closest("section").remove();
     else {
-      igBox.innerHTML = posts.map((u) => `<div class="ig-item"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}/" data-instgrm-version="14"><a href="${esc(u)}/">${bi("View this post on Instagram", "Ver esta publicación en Instagram")}</a></blockquote></div>`).join("");
-      const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
+      /* Each post is a same-size frame: Instagram's embed page, cropped to the header + photo */
+      igBox.innerHTML = posts.map((u) => `<div class="ig-item"><iframe src="${esc(u)}/embed/" title="Instagram post" loading="lazy" scrolling="no" allowtransparency="true"></iframe><a class="ig-open" href="${esc(u)}/">${bi("View on Instagram", "Ver en Instagram")}</a></div>`).join("");
     }
   }
 
