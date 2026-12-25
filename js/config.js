@@ -9,6 +9,14 @@ window.SITE = {
   // Link completo del Instagram (ej. "https://instagram.com/iiseuprm")
   instagram: "https://www.instagram.com/iise.uprm/",
 
+  // Publicaciones de Instagram que salen en Home (pega el link de cada post; máximo 6)
+  instagramPosts: [
+    "https://www.instagram.com/p/Dc6uka3lrTk/",
+    "https://www.instagram.com/p/DeCcdHoFrcg/",
+    "https://www.instagram.com/p/Ddy-YrqFnct/",
+    "https://www.instagram.com/p/Dc_Zn78lsS9/"
+  ],
+
   // Facebook y LinkedIn (links completos)
   facebook: "https://www.facebook.com/iiseuprm",
   linkedin: "https://www.linkedin.com/in/iise-uprm",

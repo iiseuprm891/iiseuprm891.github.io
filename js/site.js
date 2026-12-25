@@ -135,6 +135,17 @@
   window.bi = bi;
   window.esc = esc;
 
+  /* Instagram posts (official embed) into #ig-posts */
+  const igBox = document.getElementById("ig-posts");
+  if (igBox) {
+    const posts = (S.instagramPosts || []).map((u) => (u.match(/^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+/) || [])[0]).filter(Boolean).slice(0, 6);
+    if (!posts.length) igBox.closest("section").remove();
+    else {
+      igBox.innerHTML = posts.map((u) => `<div class="ig-item"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}/" data-instgrm-version="14"><a href="${esc(u)}/">${bi("View this post on Instagram", "Ver esta publicación en Instagram")}</a></blockquote></div>`).join("");
+      const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
+    }
+  }
+
   /* Analytics (GoatCounter): only runs if SITE.goatcounter has a code */
   if (/^[a-z0-9-]+$/i.test(S.goatcounter || "")) {
     const g = document.createElement("script");
