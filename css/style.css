@@ -363,3 +363,4 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .ig-item iframe{position:absolute;top:0;left:0;width:100%;height:calc(100% + 400px);border:0;background:#fff}
 .ig-open{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:#fff;color:#213360;font-weight:600;font-size:15px;text-decoration:none;border-top:1px solid #e6e9f2;text-align:center}
 .ig-open:hover{background:var(--mist)}
+.ig-item{aspect-ratio:5/8}
