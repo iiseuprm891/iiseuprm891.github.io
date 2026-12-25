@@ -364,3 +364,9 @@ html[data-lang=en] body [lang=es],html[data-lang=es] body [lang=en]{display:none
 .ig-open{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:#fff;color:#213360;font-weight:600;font-size:15px;text-decoration:none;border-top:1px solid #e6e9f2;text-align:center}
 .ig-open:hover{background:var(--mist)}
 .ig-item{aspect-ratio:5/8}
+
+/* Inner page headers with a photo beside the title */
+.hero-with-pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.page-hero-pic{margin:0}
+.page-hero-pic img{width:100%;height:clamp(180px,22vw,280px);object-fit:cover;border-radius:20px;display:block}
+@media(max-width:760px){.hero-with-pic{grid-template-columns:minmax(0,1fr)}.page-hero-pic img{height:200px}}
